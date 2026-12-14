@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language Translation Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Language Translation Tool</h1>
+    <p class="subtitle">Type your text, choose two languages and click Translate.</p>
+
+    <main class="card">
+      <div class="langbar">
+        <label class="sr-only" for="source">Translate from</label>
+        <select id="source"></select>
+        <button id="swap" class="swap" type="button" aria-label="Swap languages" title="Swap languages">&#8644;</button>
+        <label class="sr-only" for="target">Translate to</label>
+        <select id="target"></select>
+      </div>
+
+      <div class="panes">
+        <section class="pane">
+          <label class="sr-only" for="input">Text to translate</label>
+          <textarea id="input" maxlength="5000" placeholder="Type or paste text here"></textarea>
+          <div class="pane-foot">
+            <span id="count" class="muted">0 / 5000</span>
+            <button id="clear" class="link-button" type="button">Clear</button>
+          </div>
+        </section>
+
+        <section class="pane">
+          <div id="output" class="output placeholder" aria-live="polite">The translation appears here</div>
+          <div class="pane-foot">
+            <button id="speak" class="link-button" type="button" disabled>Listen</button>
+            <button id="copy" class="link-button" type="button" disabled>Copy</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="actionbar">
+        <button id="translate" class="primary" type="button">Translate</button>
+        <span class="muted">or press Ctrl + Enter</span>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </main>
+
+    <section class="card history" id="history-section" hidden>
+      <div class="history-head">
+        <h2>Recent translations</h2>
+        <button id="clear-history" class="link-button" type="button">Clear history</button>
+      </div>
+      <ul id="history" class="history-list"></ul>
+    </section>
+
+    <footer class="muted">CodeAlpha AI Internship, Task 1 Completed</footer>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
